@@ -236,7 +236,7 @@ To work on the code you'll need Node.js 22. `npm install` and then `npm test` ru
 ## Before you use it
 
 - A transcript is still the creator's work. I use this for myself. Read YouTube's and Supadata's terms before you share results or build something to sell.
-- Videos without captions are refused.
+- If a video has no captions, the bot asks for a transcript. Paste one, or send it as a `.txt`, `.md`, `.srt` or `.vtt` file.
 - Claude can still get things wrong. Check the video before you quote it.
 
 Supadata gives credits to people who publish tutorials, and I wrote this one for that programme. The Supadata sign-up links on this page are referral links.

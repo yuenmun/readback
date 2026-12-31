@@ -9,7 +9,8 @@ export async function GET() {
     await telegram("setWebhook", {
       url: `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/api/telegram`,
       secret_token: webhookSecret(),
-      allowed_updates: ["message"],
+      allowed_updates: ["message", "callback_query"],
+      max_connections: 1, // one at a time, so the pieces of a long pasted transcript arrive in order
     });
     if (process.env.ALLOWED_TELEGRAM_ID) {
       // Only the owner's chat gets the Library button.
