@@ -1,0 +1,16 @@
+{
+  "name": "youtube-notes-telegram-bot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.10"
+  }
+}

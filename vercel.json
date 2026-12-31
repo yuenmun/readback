@@ -1,0 +1,17 @@
+{
+  "regions": ["sin1"],
+  "cleanUrls": true,
+  "functions": {
+    "api/telegram.js": { "maxDuration": 300, "includeFiles": "prompt.md" }
+  },
+  "headers": [
+    {
+      "source": "/library",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self' https://telegram.org; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://web.telegram.org https://*.telegram.org" },
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ]
+}
