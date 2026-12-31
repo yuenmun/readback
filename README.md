@@ -6,13 +6,27 @@ Send a YouTube link to your own private Telegram bot. A few minutes later you ge
 
 Readback is free and open source. [Supadata](https://supadata.ai/?ref=vincent04), which fetches the transcripts, has a free plan with 100 videos a month and needs no card. The only thing you pay for is Claude, at roughly 1 US cent per minute of video.
 
-<img src="docs/images/telegram.jpg" width="520" alt="The bot's message in Telegram, with five key takeaways and a Read the full version button">
+## How you use it
+
+**1. Paste a YouTube link into the chat.**
+
+<img src="docs/images/step-1-link.jpg" width="560" alt="A YouTube link sent to the bot in Telegram">
+
+**2. Wait while it reads the video.** The key takeaways arrive in the chat. Tap **Read the full version** for the rest.
+
+<img src="docs/images/step-2-notes.jpg" width="560" alt="The bot fetches the transcript, then sends a title, five key takeaways and a Read the full version button">
+
+**3. Tap Library at the bottom left at any time** to open everything you've saved.
+
+<img src="docs/images/step-3-library.jpg" width="560" alt="The bottom of the chat, with the blue Library button to the left of the message box">
+
+The library opens inside Telegram. You can search the full text, add tags and bookmark videos.
 
 | Your library | A saved video |
 | - | - |
 | <img src="docs/images/library.jpg" width="300" alt="The library screen, with a search box, tag filters and three saved videos"> | <img src="docs/images/video.jpg" width="300" alt="A saved video, with its key takeaways and the first section"> |
 
-The Telegram message is from my own bot. The videos in the library screenshots are samples I made up.
+The chat pictures are from my own bot. The videos in the library pictures are samples I made up.
 
 ## Set it up with one prompt
 
@@ -74,7 +88,7 @@ With the bot, all of that is one step. I share a link to a chat.
 - **It is ready for slides.** Sections are separated by `---`, which [Gamma](https://gamma.app) turns into cards. A button copies the whole text.
 - **It is private.** The bot answers one Telegram account and ignores everyone else.
 
-## How it works
+## How it works behind the scenes
 
 1. You send a link to the bot.
 2. [Supadata](https://supadata.ai/?ref=vincent04) fetches the video's existing captions.
