@@ -6,9 +6,11 @@ Send a YouTube link to your own private Telegram bot. A few minutes later you ge
 
 Readback is free and open source. [Supadata](https://supadata.ai/?ref=vincent04), which fetches the transcripts, has a free plan with 100 videos a month and needs no card. The only thing you pay for is Claude, at roughly 1 US cent per minute of video.
 
-| In Telegram | Your library | A saved video |
-| - | - | - |
-| <img src="docs/images/telegram.jpg" width="280" alt="The bot's message in Telegram, with five key takeaways and a Read the full version button"> | <img src="docs/images/library.jpg" width="230" alt="The library screen, with a search box, tag filters and three saved videos"> | <img src="docs/images/video.jpg" width="230" alt="A saved video, with its key takeaways and the first section"> |
+<img src="docs/images/telegram.jpg" width="520" alt="The bot's message in Telegram, with five key takeaways and a Read the full version button">
+
+| Your library | A saved video |
+| - | - |
+| <img src="docs/images/library.jpg" width="300" alt="The library screen, with a search box, tag filters and three saved videos"> | <img src="docs/images/video.jpg" width="300" alt="A saved video, with its key takeaways and the first section"> |
 
 The Telegram message is from my own bot. The videos in the library screenshots are samples I made up.
 
