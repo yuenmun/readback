@@ -9,7 +9,7 @@ You need free accounts with GitHub, Vercel, Telegram and Supadata, plus Claude A
 | Name in Vercel | Where to get it |
 | - | - |
 | `TELEGRAM_BOT_TOKEN` | In Telegram, open **@BotFather** (the one with the blue tick), send `/newbot` and follow the steps. |
-| `SUPADATA_API_KEY` | Free, no card needed. [Sign up for Supadata](https://supadata.ai/?ref=vincent04) (my referral link) and copy the key from the dashboard. |
+| `SUPADATA_API_KEY` | Free, no card needed. [Sign up for Supadata](https://supadata.ai/r/V6KHG0GG) (my referral link) and copy the key from the dashboard. |
 | `ANTHROPIC_API_KEY` | In the [Claude Console](https://platform.claude.com), add credit under Billing, then create a key under API keys. Turn auto-reload off if you want a hard stop on spending. |
 
 ## 2. Put the project on Vercel

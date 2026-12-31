@@ -2,7 +2,7 @@
 
 I wanted a way to read long YouTube videos instead of watching them, so I built a small private Telegram bot called [Readback](../README.md), with Claude Code writing the code. I send it a link, it fetches the transcript, and Claude turns the transcript into notes I can read on my phone.
 
-The first step, getting the transcript, uses [Supadata](https://supadata.ai/?ref=vincent04). This tutorial covers that step as one Node.js file with no packages to install. By the end you'll have a script that:
+The first step, getting the transcript, uses [Supadata](https://supadata.ai/r/V6KHG0GG). This tutorial covers that step as one Node.js file with no packages to install. By the end you'll have a script that:
 
 - prints the transcript of a YouTube video
 - stops with a clear message when a video has no captions
@@ -14,7 +14,7 @@ Supadata gives credits to people who publish tutorials, and I wrote this one for
 ## What you need
 
 - Node.js 20.6 or newer
-- A free Supadata API key. [Sign up here](https://supadata.ai/?ref=vincent04) (my referral link), no card needed. The free plan has 100 credits a month, and fetching an existing transcript costs one credit.
+- A free Supadata API key. [Sign up here](https://supadata.ai/r/V6KHG0GG) (my referral link), no card needed. The free plan has 100 credits a month, and fetching an existing transcript costs one credit.
 
 Make a folder with a file called `.env` in it, and put your key there:
 
