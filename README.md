@@ -4,7 +4,7 @@
 
 Send a YouTube link to your own private Telegram bot. A few minutes later you get the key takeaways in the chat, and a full, readable version of the video is saved to a searchable library on your phone.
 
-Readback is free and open source. [Supadata](https://supadata.ai/r/V6KHG0GG), which fetches the transcripts, has a free plan with 100 videos a month and needs no card. The only thing you pay for is Claude, at roughly 1 US cent per minute of video.
+Readback is free and open source. [Supadata](https://supadata.ai/?ref=vincent04), which fetches the transcripts, has a free plan with 100 videos a month and needs no card. The only thing you pay for is Claude, at roughly 1 US cent per minute of video.
 
 | In Telegram | Your library | A saved video |
 | - | - | - |
@@ -36,7 +36,7 @@ Steps
    `vercel link`.
 4. Help me get three keys, one at a time:
    - TELEGRAM_BOT_TOKEN: from @BotFather in Telegram, using /newbot.
-   - SUPADATA_API_KEY: free, no card needed, from https://supadata.ai/r/V6KHG0GG
+   - SUPADATA_API_KEY: free, no card needed, from https://supadata.ai/?ref=vincent04
    - ANTHROPIC_API_KEY: from https://platform.claude.com. This one needs paid
      credit, so help me set a spending limit and turn auto-reload off.
    Open my project's Environment Variables page on Vercel, and tell me to add each
@@ -55,7 +55,7 @@ Steps
 At the end, tell me what each video costs me and where my notes are stored.
 ```
 
-You'll need accounts with Telegram, Vercel, Supadata and the Claude Console. Get your free Supadata key here: **[sign up for Supadata](https://supadata.ai/r/V6KHG0GG)**. That is my referral link, so I may get extra credits if you use it.
+You'll need accounts with Telegram, Vercel, Supadata and the Claude Console. Get your free Supadata key here: **[sign up for Supadata](https://supadata.ai/?ref=vincent04)**. That is my referral link, so I may earn something if you sign up with it.
 
 If you'd rather do it by hand, follow [SETUP.md](SETUP.md).
 
@@ -75,7 +75,7 @@ With the bot, all of that is one step. I share a link to a chat.
 ## How it works
 
 1. You send a link to the bot.
-2. [Supadata](https://supadata.ai/r/V6KHG0GG) fetches the video's existing captions.
+2. [Supadata](https://supadata.ai/?ref=vincent04) fetches the video's existing captions.
 3. The transcript is split into parts of about 2,500 words, and Claude Opus 5.6 rewrites up to five parts at once.
 4. The code counts the words. If a part comes back under 70% of its original length, Claude gets one more try.
 5. The result is saved to private storage on Vercel, and the bot sends you a short message with a button that opens it inside Telegram.
@@ -83,7 +83,7 @@ With the bot, all of that is one step. I share a link to a chat.
 ## What it costs to run
 
 - **Claude:** about US$0.55 to US$0.70 for an hour-long video, at Opus 5.6 prices in December 2026. This is the main cost.
-- **Supadata:** free for up to 100 videos a month on the [free plan](https://supadata.ai/r/V6KHG0GG). Each video uses one credit.
+- **Supadata:** free for up to 100 videos a month on the [free plan](https://supadata.ai/?ref=vincent04). Each video uses one credit.
 - **Vercel:** free. One person's use fits within the free plan.
 - **Telegram:** free.
 
