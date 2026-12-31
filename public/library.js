@@ -27,6 +27,24 @@ function icon(d, size = 22) {
 const BOOKMARK = "M6 4h12v16l-6-4.5L6 20z";
 const BACK = "M15 5l-7 7 7 7";
 
+// Reading text size, remembered on this device. "letter" is how big the A is drawn on its button.
+const SIZES = [
+  { id: "small", label: "Small", scale: 0.89, letter: 20 },
+  { id: "standard", label: "Standard", scale: 1, letter: 24 },
+  { id: "large", label: "Large", scale: 1.17, letter: 29 },
+  { id: "xlarge", label: "Extra large", scale: 1.34, letter: 35 },
+];
+let size = "standard";
+function setSize(id) {
+  const next = SIZES.find((s) => s.id === id);
+  if (!next) return;
+  size = id;
+  document.documentElement.style.setProperty("--fs", next.scale);
+}
+try {
+  setSize(localStorage.getItem("text-size"));
+} catch {}
+
 let toastTimer;
 function toast(text) {
   toastBox.textContent = text;
@@ -218,6 +236,31 @@ function sheet(...kids) {
   return box;
 }
 
+// Changing the size moves everything below it, so hold the line being read where it was.
+function resizeText(id) {
+  const line = scrollY > 0 && [...app.querySelectorAll("h1, h2, li, .body > p")].find((n) => n.getBoundingClientRect().bottom > 0);
+  const before = line && line.getBoundingClientRect().top;
+  setSize(id);
+  if (line) scrollBy(0, line.getBoundingClientRect().top - before);
+  try {
+    localStorage.setItem("text-size", id);
+  } catch {
+    toast("This device won't remember the size next time.");
+  }
+}
+function openSizes() {
+  const buttons = SIZES.map((s) => {
+    const letter = el("b", { "aria-hidden": "true" }, "A");
+    letter.style.fontSize = `${s.letter}px`;
+    return el("button", { onclick: () => { resizeText(s.id); draw(); } }, letter, s.label);
+  });
+  const draw = () => buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(SIZES[i].id === size)));
+  draw();
+  const box = sheet(el("div", {}, el("header", {}, el("h2", {}, "Text size"), el("button", { class: "link", onclick: () => box.shut() }, "Done")), el("div", { class: "pick" }, buttons)));
+  box.classList.add("sizes");
+  box.setAttribute("aria-label", "Text size");
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -323,7 +366,7 @@ async function showVideo(id) {
 
   app.className = `reading${isCjk(v.title) ? " cjk" : ""}`;
   app.replaceChildren(
-    el("div", { class: "top" }, el("button", { class: "link", onclick: showList }, icon(BACK, 18), "Library"), mark),
+    el("div", { class: "top" }, el("button", { class: "link", onclick: showList }, icon(BACK, 18), "Library"), el("div", { class: "right" }, el("button", { class: "link aa", "aria-label": "Text size", onclick: openSizes }, "Aa"), mark)),
     el("h1", {}, v.title),
     el("p", { class: "soft source" }, v.videoTitle && `${v.videoTitle}. `, `${v.minutes} min read. `, watch),
     tags,

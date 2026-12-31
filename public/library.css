@@ -49,17 +49,20 @@ svg { display: block; flex: none; }
 .top .on path { fill: currentColor; }
 .source { margin: 12px 0 18px; overflow-wrap: anywhere; }
 .source a { color: var(--blue); white-space: nowrap; }
-.reading h1 { font-size: 29px; }
+.top .right { display: flex; align-items: center; gap: 14px; }
+.top .aa { justify-content: center; min-width: 44px; font: 500 21px/1 var(--serif); }
+/* --fs is the reader's text size, set in library.js */
+.reading h1 { font-size: calc(29px * var(--fs, 1)); }
 .tagform { display: flex; gap: 8px; margin-top: 10px; }
 .tagform input { flex: 1; min-width: 0; font-size: 16px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
 .suggest { margin-top: 10px; }
-.takeaways { background: var(--tint); border-radius: 12px; padding: 20px 20px 22px; margin: 26px 0 8px; }
-.takeaways h2 { font-size: 20px; margin-bottom: 10px; }
+.takeaways { background: var(--tint); border-radius: 12px; padding: 20px 20px 22px; margin: 26px 0 8px; font-size: calc(16px * var(--fs, 1)); overflow-wrap: anywhere; }
+.takeaways h2 { font-size: calc(20px * var(--fs, 1)); margin-bottom: 10px; }
 .takeaways ul { margin: 0; padding-left: 20px; }
 .takeaways li + li { margin-top: 10px; }
 .read section { padding-top: 40px; scroll-margin-top: 0; }
-.read h2 { font-size: 25px; margin-bottom: 14px; }
-.read .body { font: 400 18px/1.65 var(--serif); overflow-wrap: anywhere; }
+.read h2 { font-size: calc(25px * var(--fs, 1)); margin-bottom: 14px; }
+.read .body { font: 400 calc(18px * var(--fs, 1))/1.65 var(--serif); overflow-wrap: anywhere; }
 .read .body > * + * { margin-top: 16px; }
 .read .body ul, .read .body ol { margin-bottom: 0; padding-left: 26px; }
 .read .body li + li, .read .body li > ul, .read .body li > ol { margin-top: 8px; }
@@ -76,6 +79,17 @@ dialog { width: min(100vw, 680px); max-width: 100vw; max-height: 75vh; margin: a
 dialog::backdrop { background: rgb(27 27 57 / 45%); }
 dialog h2 { font-size: 22px; margin-bottom: 8px; }
 dialog .jump { display: block; width: 100%; padding: 13px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+/* The page stays undimmed behind this one, so the text can be seen changing. */
+dialog.sizes { padding: 0; border-top: 1px solid var(--rule); box-shadow: 0 -8px 28px rgb(27 27 57 / 14%); }
+dialog.sizes::backdrop { background: transparent; }
+.sizes > div { padding: 10px 20px max(22px, env(safe-area-inset-bottom)); }
+.sizes header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.sizes h2 { margin: 0; }
+.pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pick button { display: grid; grid-template-rows: 44px auto; place-items: center; min-width: 0; padding: 6px 0 10px; text-align: center; font-size: 13px; line-height: 1.2; border: 1px solid var(--rule); border-radius: 12px; }
+.pick b { font-family: var(--serif); font-weight: 500; line-height: 1; }
+.pick [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (max-width: 359px) { .pick { gap: 6px; } .pick button { font-size: 12px; letter-spacing: -0.01em; } }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 #toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 #toast.show { opacity: 1; }

@@ -20,7 +20,7 @@ Readback is free and open source. [Supadata](https://supadata.ai/r/V6KHG0GG), wh
 
 <img src="docs/images/step-3-library.jpg" width="560" alt="The bottom of the chat, with the blue Library button to the left of the message box">
 
-The library opens inside Telegram. You can search the full text, add tags and bookmark videos.
+The library opens inside Telegram. You can search the full text, add tags and bookmark videos. Tap **Aa** in a saved video to change the text size.
 
 | Your library | A saved video |
 | - | - |
