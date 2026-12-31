@@ -1,14 +1,63 @@
-# YouTube Notes Telegram Bot
+# Readback
 
-Send a YouTube link to your own private Telegram bot. A few minutes later you get the key takeaways in the chat and a full, readable version of the video saved to a searchable library on your phone.
+**Read YouTube videos instead of watching them.**
 
-I built it with Claude Code running Opus 5.6. This page covers what it does, the prompts I used, the main code, and how to run your own copy.
+Send a YouTube link to your own private Telegram bot. A few minutes later you get the key takeaways in the chat, and a full, readable version of the video is saved to a searchable library on your phone.
 
-| The library | A saved video |
-| - | - |
-| <img src="docs/images/library.jpg" width="300" alt="The library screen, with a search box, tag filters and three saved videos"> | <img src="docs/images/video.jpg" width="300" alt="A saved video, with its key takeaways and the first section"> |
+Readback is free and open source. [Supadata](https://supadata.ai/r/V6KHG0GG), which fetches the transcripts, has a free plan with 100 videos a month and needs no card. The only thing you pay for is Claude, at roughly 1 US cent per minute of video.
 
-The videos in these screenshots are samples I made up.
+| In Telegram | Your library | A saved video |
+| - | - | - |
+| <img src="docs/images/telegram.jpg" width="280" alt="The bot's message in Telegram, with five key takeaways and a Read the full version button"> | <img src="docs/images/library.jpg" width="230" alt="The library screen, with a search box, tag filters and three saved videos"> | <img src="docs/images/video.jpg" width="230" alt="A saved video, with its key takeaways and the first section"> |
+
+The Telegram message is from my own bot. The videos in the library screenshots are samples I made up.
+
+## Set it up with one prompt
+
+Open [Claude Code](https://claude.com/claude-code) or [Codex](https://openai.com/codex/) in an empty folder and paste this. It does the technical steps and tells you what to click for the rest.
+
+```text
+Set up my own copy of Readback, a private Telegram bot that turns YouTube videos
+into readable notes: https://github.com/yuenmun/readback
+
+Clone it, read README.md and SETUP.md, then do the setup for me. I may not be a
+programmer, so run the commands yourself and give me one step at a time, as clicks.
+
+Rules
+- Never ask me to paste a key or token into this chat. I enter them myself on
+  Vercel's website. Don't print them or write them to a file.
+- Tell me before anything that costs money, and wait for my yes.
+- Use `npx -y vercel@latest` for Vercel.
+
+Steps
+1. Check that Node.js 22 and git are installed. If not, help me install them.
+2. Run `npm ci` and `npm test`. Every test should pass before we go on.
+3. Sign me in with `vercel login`, then create and link a new project with
+   `vercel link`.
+4. Help me get three keys, one at a time:
+   - TELEGRAM_BOT_TOKEN: from @BotFather in Telegram, using /newbot.
+   - SUPADATA_API_KEY: free, no card needed, from https://supadata.ai/r/V6KHG0GG
+   - ANTHROPIC_API_KEY: from https://platform.claude.com. This one needs paid
+     credit, so help me set a spending limit and turn auto-reload off.
+   Open my project's Environment Variables page on Vercel, and tell me to add each
+   key there for Production. Then check that all three names exist.
+5. Create the private storage and connect it to the project:
+   `vercel blob create-store readback-library --access private --environment production --yes`
+6. Deploy with `vercel deploy --prod --yes`. Then open
+   https://<my production address>/api/setup and check that it says "Connected".
+7. Ask me to send my new bot any message. It replies with my Telegram ID, a number
+   that isn't secret. Add it as ALLOWED_TELEGRAM_ID for Production, deploy again, and
+   open /api/setup again. This locks the bot to me and adds the Library button.
+8. Ask me to send a short YouTube link that has captions. Check that the notes arrive
+   and that "Read the full version" opens. If something fails, read the Vercel logs
+   and fix the cause.
+
+At the end, tell me what each video costs me and where my notes are stored.
+```
+
+You'll need accounts with Telegram, Vercel, Supadata and the Claude Console. Get your free Supadata key here: **[sign up for Supadata](https://supadata.ai/r/V6KHG0GG)**. That is my referral link, so I may get extra credits if you use it.
+
+If you'd rather do it by hand, follow [SETUP.md](SETUP.md).
 
 ## The problem it solves
 
@@ -26,7 +75,7 @@ With the bot, all of that is one step. I share a link to a chat.
 ## How it works
 
 1. You send a link to the bot.
-2. [Supadata](https://supadata.ai) fetches the video's existing captions.
+2. [Supadata](https://supadata.ai/r/V6KHG0GG) fetches the video's existing captions.
 3. The transcript is split into parts of about 2,500 words, and Claude Opus 5.6 rewrites up to five parts at once.
 4. The code counts the words. If a part comes back under 70% of its original length, Claude gets one more try.
 5. The result is saved to private storage on Vercel, and the bot sends you a short message with a button that opens it inside Telegram.
@@ -34,12 +83,15 @@ With the bot, all of that is one step. I share a link to a chat.
 ## What it costs to run
 
 - **Claude:** about US$0.55 to US$0.70 for an hour-long video, at Opus 5.6 prices in December 2026. This is the main cost.
-- **Supadata:** one credit per video. The free plan has 100 a month.
-- **Vercel:** it runs within the free plan's limits for one person.
+- **Supadata:** free for up to 100 videos a month on the [free plan](https://supadata.ai/r/V6KHG0GG). Each video uses one credit.
+- **Vercel:** free. One person's use fits within the free plan.
+- **Telegram:** free.
 
 Sending a link you've already saved opens the saved copy and costs nothing.
 
 ## Building it with Opus 5.6
+
+I built Readback with Claude Code running Opus 5.6. This part is for anyone who wants to build something similar from scratch.
 
 I don't write the code myself. I described what I wanted in Claude Code, tested each version on my phone, and said what was wrong.
 
@@ -161,9 +213,9 @@ The bot's own versions are in [`lib/supadata.js`](lib/supadata.js), [`lib/claude
 
 ## Run your own copy
 
-Follow [SETUP.md](SETUP.md). It is mostly clicking and pasting, and you don't need a terminal.
+Use [the setup prompt](#set-it-up-with-one-prompt), or follow [SETUP.md](SETUP.md), which is mostly clicking and pasting.
 
-If you do use one, you'll need Node.js 22. `npm install` and then `npm test` runs the tests, which use stand-ins for every outside service, so they cost nothing.
+To work on the code you'll need Node.js 22. `npm install` and then `npm test` runs the tests, which use stand-ins for every outside service, so they cost nothing.
 
 ## Before you use it
 
@@ -171,7 +223,7 @@ If you do use one, you'll need Node.js 22. `npm install` and then `npm test` run
 - Videos without captions are refused.
 - Claude can still get things wrong. Check the video before you quote it.
 
-Supadata gives credits to people who publish tutorials, and I wrote this one for that programme.
+Supadata gives credits to people who publish tutorials, and I wrote this one for that programme. The Supadata sign-up links on this page are referral links.
 
 Vincent
 
